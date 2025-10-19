@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Members | Modern Advocacy Center</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font: Inter is clean and modern --><link href="https://fonts.googleapis.com/css2?family=Inter:wght
+@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- CORE UI STYLES: Executive Dark Gold Theme (Copied from index.html for consistency) --- */
+        
+        :root {
+            --color-dark-bg: #121212; /* Deep Black/Charcoal */
+            --color-surface: #1E1E1E; /* Slightly lighter for cards/sidebar */
+            --color-accent: #FFC300; /* Rich Gold/Amber */
+            --color-text: #E0E0E0; /* Light Gray Text */
+        }
+
+        /* 1. Dark Background with Subtle Texture */
+        body {
+            background-color: var(--color-dark-bg);
+            color: var(--color-text);
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+            background-size: 80px 80px, 100% 100%;
+            cursor: default; 
+        }
+
+        /* 2. Enhanced Sidebar: Dark, Structured */
+        #sidebar {
+            background-color: var(--color-surface);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            transition: width 0.3s ease-in-out, box-shadow 0.3s ease;
+        }
+        #sidebar.expanded {
+            width: 16rem;
+            box-shadow: 6px 0 20px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* 3. Enhanced Navigation Buttons */
+        .nav-button {
+            transition: all 0.2s ease;
+            border-radius: 0.5rem; 
+            padding: 0.75rem 0.5rem;
+            color: var(--color-text);
+            font-weight: 600;
+        }
+        .nav-button:hover {
+            background-color: rgba(255, 195, 0, 0.15);
+            color: var(--color-accent);
+            border-left: 4px solid var(--color-accent);
+            padding-left: calc(0.5rem - 4px);
+            transform: none;
+        }
+        .nav-button-active {
+            background-color: rgba(255, 195, 0, 0.15) !important;
+            color: var(--color-accent) !important;
+            border-left: 4px solid var(--color-accent);
+            padding-left: calc(0.5rem - 4px);
+            transform: none !important;
+        }
+
+        /* 4. Icon Color */
+        .icon {
+            fill: currentColor;
+            transition: transform 0.2s ease;
+        }
+
+        /* 5. Custom Focus Ring (Overrides default blue outline) */
+        /* This ensures accessibility while matching the gold theme */
+        *:focus {
+            outline: none; /* Suppress default browser outline */
+        }
+        *:focus-visible {
+            outline: 3px solid var(--color-accent) !important;
+            outline-offset: 3px;
+            border-radius: 8px; /* Match element rounding */
+            box-shadow: 0 0 0 3px rgba(255, 195, 0, 0.5); /* Add a slight glow */
+        }
+        
+        /* --- MEMBER CARD STYLES AND ANIMATIONS --- */
+        .member-card {
+            background-color: var(--color-surface);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Subtle lift and glow on hover */
+        .member-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), 0 0 8px rgba(255, 195, 0, 0.3);
+        }
+
+        /* Custom Gold/Amber Border for the Image (Required) */
+        .member-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border: 4px solid var(--color-accent); /* Gold border */
+            border-radius: 9999px; /* Tailwind's rounded-full */
+            transition: border-color 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 195, 0, 0.5); /* Matching glow */
+        }
+        /* Hover effect on image */
+        .member-card:hover .member-image {
+             border-color: #f0b400; /* Slightly darker gold on hover */
+        }
+        
+        /* --- MODAL SPECIFIC STYLES --- */
+        .member-image-modal {
+             box-shadow: 0 0 20px rgba(255, 195, 0, 0.8); /* Stronger glow for modal image */
+        }
+
+        /* Page Load Animation (Reused from index.html) */
+        @keyframes slideInUpFadeIn { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+        .animate-slide-in-up-fade-in { animation: slideInUpFadeIn 0.6s ease-out forwards; opacity: 0; }
+        @keyframes scaleInFadeIn { 0% { opacity: 0; transform: scale(0.98); } 100% { opacity: 1; transform: scale(1); } }
+        .animate-scale-in-fade-in { animation: scaleInFadeIn 0.6s ease-out forwards; opacity: 0; }
+    </style>
+</head>
+<body class="h-screen w-screen font-inter">
+
+    <!-- Sidebar Navigation (Collapsed by Default) --><div id="sidebar" class="fixed top-0 left-0 h-full w-16 py-8 px-2 flex flex-col z-50">
+        
+        <!-- Sidebar Toggle Button -->
+        <button id="toggle-button" class="text-gray-400 hover:text-white transition-colors p-3 self-start rounded-lg mb-10 focus:outline-none focus:ring-2 focus:ring-opacity-50 focus:ring-gray-600">
+            <!-- Menu Icon --><svg class="icon w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" x2="21" y1="6" y2="6"></line>
+                <line x1="3" x2="21" y1="12" y2="12"></line>
+                <line x1="3" x2="21" y1="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <!-- Navigation Links Container --><nav id="nav-links" class="flex flex-col space-y-2">
+            
+            <!-- Dashboard Button (Inactive) -->
+            <a href="index.html" class="nav-button flex items-center text-base text-gray-400 hover:text-white">
+                <!-- Home Icon --><svg class="icon mr-4 min-w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span class="link-text whitespace-nowrap opacity-0 transition-opacity duration-150 delay-100">DASHBOARD</span>
+            </a>
+            
+            <!-- Members Button (Active) -->
+            <a href="members.html" class="nav-button nav-button-active flex items-center text-base">
+                <!-- Users Icon --><svg class="icon mr-4 min-w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span class="link-text whitespace-nowrap opacity-0 transition-opacity duration-150 delay-100">GROUP MEMBERS</span>
+            </a>
+            
+            <!-- Protocols Button (Inactive) -->
+            <a href="projects.html" class="nav-button flex items-center text-base text-gray-400 hover:text-white">
+                <!-- Folder Icon --><svg class="icon mr-4 min-w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"></path>
+                </svg>
+                <span class="link-text whitespace-nowrap opacity-0 transition-opacity duration-150 delay-100">PROJECTS</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- Main Content Area --><main id="main-content" class="h-full ml-16 p-10 transition-[margin] duration-300 overflow-y-auto z-20 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Header (Text Centered and Changed) -->
+            <h1 class="text-4xl font-bold mb-10 text-white text-center animate-slide-in-up-fade-in" style="animation-delay: 0.1s;">
+                <span style="color: var(--color-accent);">GROUP</span> MEMBERS
+            </h1>
+
+            <!-- Team Member Grid (11 Slots - 4 column max) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- Member Slot 1: APPLE CATALON -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 0.2s;" 
+                     data-name="Apple Catalon" data-title="Project Lead" data-initials="AC" 
+                     data-bio="Manages project timelines and resource allocation to ensure timely delivery of critical strategies. Apple is the anchor of the project team."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=AC" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=AC'" alt="Apple Catalon" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Apple Catalon</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+
+                <!-- Member Slot 2: CHRYSKLIEN PARILLA -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 0.3s;" 
+                     data-name="Chrysklien Parilla" data-title="Technical Analyst" data-initials="CP" 
+                     data-bio="Specializes in system integration and data pipeline development for real-time reporting, ensuring seamless technical operation."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=CP" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=CP'" alt="Chrysklien Parilla" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Chrysklien Parilla</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+
+                <!-- Member Slot 3: ERICKA PINERA -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 0.4s;" 
+                     data-name="Ericka Pinera" data-title="Documentation Specialist" data-initials="EP" 
+                     data-bio="Responsible for creating comprehensive guides and archival records of all completed campaigns, maintaining historical integrity."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=EP" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=EP'" alt="Ericka Pinera" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Ericka Pinera</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+
+                <!-- Member Slot 4: JAN KRISTOPHER MARIANO -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 0.5s;" 
+                     data-name="Jan Kristopher Mariano" data-title="Quality Assurance" data-initials="JM" 
+                     data-bio="Ensures the reliability and accuracy of all data and operational metrics before final delivery, guaranteeing excellence."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=JM" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=JM'" alt="Jan Kristopher Mariano" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Jan Kristopher Mariano</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+                
+                <!-- Member Slot 5: AIZEN BERMUDEZ -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 0.6s;" 
+                     data-name="Aizen Bermudez" data-title="Field Representative" data-initials="AB" 
+                     data-bio="Acts as the primary liaison between headquarters and regional offices in high-priority zones, facilitating essential communication."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=AB" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=AB'" alt="Aizen Bermudez" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Aizen Bermudez</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+
+                <!-- Member Slot 6: GLYZA JANE MARQUES -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 0.7s;" 
+                     data-name="Glyza Jane Marques" data-title="Outreach Coordinator" data-initials="GM" 
+                     data-bio="Designs and executes community engagement plans and public awareness initiatives, connecting us to the grassroots level."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=GM" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=GM'" alt="Glyza Jane Marques" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Glyza Jane Marques</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+
+                <!-- Member Slot 7: HERMIONE CALUBAQUIB -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 0.8s;" 
+                     data-name="Hermione Calubaquib" data-title="Legal Advisor" data-initials="HC" 
+                     data-bio="Provides crucial counsel on international regulations and compliance for advocacy efforts, minimizing legal risks."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=HC" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=HC'" alt="Hermione Calubaquib" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Hermione Calubaquib</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+
+                <!-- Member Slot 8: LIAH NICHOLAS (Split from Liah Nicholas Micoh Fronda) -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 0.9s;" 
+                     data-name="Liah Nicholas" data-title="Senior Researcher" data-initials="LN" 
+                     data-bio="Leads the strategic research team, focusing on predictive modeling and long-term trend analysis to inform policy."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=LN" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=LN'" alt="Liah Nicholas" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Liah Nicholas</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+                
+                <!-- Member Slot 9: MICOH FRONDA (Split from Liah Nicholas Micoh Fronda) -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 1.0s;" 
+                     data-name="Micoh Fronda" data-title="Data Visualization Specialist" data-initials="MF" 
+                     data-bio="Transforms complex data sets into accessible visual narratives, creating compelling reports for external stakeholders."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=MF" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=MF'" alt="Micoh Fronda" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Micoh Fronda</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+
+                <!-- Member Slot 10: CARL ANDREI DELA CRUZ -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 1.1s;" 
+                     data-name="Carl Andrei Dela Cruz" data-title="Communications Specialist" data-initials="CD" 
+                     data-bio="Handles external media correspondence and internal communication protocols, ensuring clear and consistent messaging."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=CD" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=CD'" alt="Carl Andrei Dela Cruz" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Carl Andrei Dela Cruz</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+                
+                <!-- Member Slot 11: YESHA PADILLA -->
+                <div class="member-card rounded-xl p-6 text-center animate-scale-in-fade-in" style="animation-delay: 1.2s;" 
+                     data-name="Yesha Padilla" data-title="Social Media Analyst" data-initials="YP" 
+                     data-bio="Monitors and analyzes our digital presence across various platforms, providing insights into public sentiment and communication effectiveness."
+                     tabindex="0">
+                    <img src="https://placehold.co/160x160/1E1E1E/FFC300?text=YP" onerror="this.src='https://placehold.co/160x160/1E1E1E/FFC300?text=YP'" alt="Yesha Padilla" class="member-image mx-auto mb-4 w-40 h-40"/>
+                    <h3 class="text-xl font-semibold text-white mb-1">Yesha Padilla</h3>
+                    <!-- Title was previously here and is now removed from the card view. -->
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal Structure for Member Details (Hidden by Default) -->
+    <div id="member-modal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="modal-box" class="modal-box p-10 rounded-xl max-w-lg w-11/12 scale-90 transition-transform duration-300 ease-out" style="background-color: var(--color-surface); box-shadow: 0 10px 40px rgba(255, 195, 0, 0.4);">
+            
+            <div class="flex flex-col items-center text-center">
+                <img id="modal-image" src="" alt="Member" class="member-image-modal mx-auto mb-6 w-40 h-40 rounded-full border-4 border-amber-500 shadow-xl"/>
+                <h2 id="modal-name" class="text-3xl font-bold text-white mb-1"></h2>
+                <!-- ADDED: Job title back in the modal for context, but kept it off the card view for cleaner design. -->
+                <p id="modal-title" class="text-base font-semibold" style="color: var(--color-accent);"></p>
+                <p id="modal-description" class="text-gray-300 mt-4 mb-8 leading-relaxed italic text-sm">
+                    <!-- Dynamic Bio Content -->
+                </p>
+                <button id="close-modal" class="px-6 py-2 bg-gray-700 text-white rounded-lg font-semibold hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const toggleButton = document.getElementById('toggle-button');
+        const mainContent = document.getElementById('main-content');
+        const linkTexts = document.querySelectorAll('.link-text');
+
+        // Sidebar logic 
+        const toggleSidebar = () => {
+            const isExpanded = sidebar.classList.toggle('expanded');
+            mainContent.style.marginLeft = isExpanded ? '16rem' : '4rem';
+            
+            setTimeout(() => {
+                linkTexts.forEach(span => {
+                    if (isExpanded) {
+                        span.classList.remove('opacity-0');
+                        span.classList.add('opacity-100');
+                    } else {
+                        span.classList.remove('opacity-100');
+                        span.classList.add('opacity-0');
+                    }
+                });
+            }, isExpanded ? 100 : 0);
+        };
+
+        toggleButton.addEventListener('click', toggleSidebar);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            mainContent.style.marginLeft = '4rem';
+        });
+
+        // --- MODAL LOGIC ---
+        const memberCards = document.querySelectorAll('.member-card');
+        const modal = document.getElementById('member-modal');
+        const modalBox = document.getElementById('modal-box');
+        const closeModalButton = document.getElementById('close-modal');
+
+        const modalImage = document.getElementById('modal-image');
+        const modalName = document.getElementById('modal-name');
+        const modalTitle = document.getElementById('modal-title'); // Re-introduced element for job title
+        const modalDescription = document.getElementById('modal-description');
+
+        // Function to show the modal (smooth pop-in)
+        const showModal = (card) => {
+            // Populate content from data attributes
+            const name = card.dataset.name;
+            const title = card.dataset.title;
+            const initials = card.dataset.initials;
+            const bio = card.dataset.bio;
+
+            const placeholderUrl = `https://placehold.co/160x160/1E1E1E/FFC300?text=${initials}`;
+            
+            modalName.textContent = name;
+            modalTitle.textContent = title; // Set the title content
+            modalImage.src = placeholderUrl;
+            modalImage.alt = name;
+            modalDescription.textContent = bio;
+
+            // Animate in
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalBox.classList.remove('scale-90');
+        };
+
+        // Function to hide the modal (smooth fade-out)
+        const hideModal = () => {
+            // Animate out
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalBox.classList.add('scale-90');
+        };
+
+        // 1. Add listeners to member cards to open modal
+        memberCards.forEach(card => {
+            card.addEventListener('click', () => showModal(card));
+            // Also listen for 'Enter' key press since we added tabindex="0"
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    showModal(card);
+                }
+            });
+        });
+
+        // 2. Add listeners to close button and background click/escape key
+        closeModalButton.addEventListener('click', hideModal);
+        
+        // Close modal when clicking the backdrop
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                hideModal();
+            }
+        });
+
+        // Close modal on Escape key press
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('opacity-0')) {
+                hideModal();
+            }
+        });
+
+    </script>
+</body>
+</html>

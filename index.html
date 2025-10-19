@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project L.O.V.E. | Leaders of Valuable Empathy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght
+@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        
+        
+        :root {
+            --color-dark-bg: #121212;
+            --color-surface: #1E1E1E;
+            --color-accent: #FFC300;
+            --color-text: #E0E0E0;
+        }
+
+        
+        body {
+            background-color: var(--color-dark-bg);
+            color: var(--color-text);
+            font-family: 'Inter', sans-serif;
+            
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+            background-size: 80px 80px, 100% 100%;
+            cursor: default; 
+        }
+
+        
+        #sidebar {
+            background-color: var(--color-surface);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            transition: width 0.3s ease-in-out, box-shadow 0.3s ease;
+        }
+        #sidebar.expanded {
+            width: 16rem;
+            box-shadow: 6px 0 20px rgba(0, 0, 0, 0.6);
+        }
+        
+        
+        .nav-button {
+            transition: all 0.2s ease;
+            border-radius: 0.5rem; 
+            padding: 0.75rem 0.5rem;
+            color: var(--color-text);
+            font-weight: 600;
+        }
+        
+        .nav-button:hover {
+            background-color: rgba(255, 195, 0, 0.15);
+            color: var(--color-accent);
+            border-left: 4px solid var(--color-accent);
+            padding-left: calc(0.5rem - 4px);
+            transform: none;
+        }
+        
+        .nav-button-active {
+            background-color: rgba(255, 195, 0, 0.15) !important;
+            color: var(--color-accent) !important;
+            border-left: 4px solid var(--color-accent);
+            padding-left: calc(0.5rem - 4px);
+            transform: none !important;
+        }
+
+        
+        .icon {
+            fill: currentColor;
+            transition: transform 0.2s ease;
+        }
+        
+        
+        *:focus {
+            outline: none; 
+        }
+        *:focus-visible {
+            outline: 3px solid var(--color-accent) !important;
+            outline-offset: 3px;
+            border-radius: 8px; 
+            box-shadow: 0 0 0 3px rgba(255, 195, 0, 0.5); 
+        }
+
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            align-items: center;
+            justify-items: center;
+            padding: 1.5rem;
+            background-color: var(--color-surface);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            border-radius: 1rem;
+        }
+        .image-grid-item {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .image-grid-item:hover {
+             transform: scale(1.05) rotate(-1deg);
+        }
+        .image-grid-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0.75rem; 
+        }
+        
+        
+        @keyframes slideInUpFadeIn { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+        .animate-slide-in-up-fade-in { animation: slideInUpFadeIn 0.6s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+        @keyframes scaleInFadeIn { 0% { opacity: 0; transform: scale(0.98); } 100% { opacity: 1; transform: scale(1); } }
+        .animate-scale-in-fade-in { animation: scaleInFadeIn 0.6s ease-out forwards; opacity: 0; }
+        
+    </style>
+</head>
+<body class="h-screen w-screen font-inter">
+
+    <div id="sidebar" class="fixed top-0 left-0 h-full w-16 py-8 px-2 flex flex-col z-50">
+        
+        <button id="toggle-button" class="text-gray-400 hover:text-white transition-colors p-3 self-start rounded-lg mb-10 focus:outline-none focus:ring-2 focus:ring-opacity-50 focus:ring-gray-600">
+            <svg class="icon w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" x2="21" y1="6" y2="6"></line>
+                <line x1="3" x2="21" y1="12" y2="12"></line>
+                <line x1="3" x2="21" y1="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <nav id="nav-links" class="flex flex-col space-y-2">
+            
+            <a href="index.html" class="nav-button nav-button-active flex items-center text-base">
+                <svg class="icon mr-4 min-w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span class="link-text whitespace-nowrap opacity-0 transition-opacity duration-150 delay-100">DASHBOARD</span>
+            </a>
+            
+            <a href="projects.html" class="nav-button flex items-center text-base text-gray-400 hover:text-white">
+                <svg class="icon mr-4 min-w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"></path>
+                </svg>
+                <span class="link-text whitespace-nowrap opacity-0 transition-opacity duration-150 delay-100">PROJECTS</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <main id="main-content" class="h-full ml-16 p-10 transition-[margin] duration-300 overflow-y-auto z-20 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="flex flex-col md:flex-row gap-16 items-center min-h-[calc(100vh-4rem-4rem)] pt-12 md:pt-0">
+                
+                <div class="md:w-1/2 order-2 md:order-1">
+                    <h1 class="text-7xl font-extrabold mb-6 leading-snug animate-slide-in-up-fade-in text-white" style="animation-delay: 0.2s;">
+                        PROJECT <span style="color: var(--color-accent);">L.O.V.E.</span>
+                        <span class="block text-4xl font-light mt-2 text-gray-400">(Leaders of Valuable Empathy)</span>
+                    </h1>
+                    
+                    <h2 class="text-2xl font-bold text-white mb-3 leading-relaxed animate-fade-in" style="animation-delay: 0.8s;">
+                        Introduction & Project Aim
+                    </h2>
+                    
+                    <p class="text-gray-300 text-xl mb-6 leading-relaxed animate-fade-in" style="animation-delay: 0.9s;">
+                        Project L.O.V.E. is a school-based program that focuses on intercultural sensitivity. Our goal is to help students understand and respect different cultures, beliefs, and traditions.
+                    </p>
+                    <p class="text-gray-300 text-xl mb-6 leading-relaxed animate-fade-in" style="animation-delay: 1s;">
+                        Through this project, we learn that even though we come from different backgrounds, we can still live in harmony and work together as one community. We believe that respect and understanding are the keys to building friendship and unity inside and outside the school.
+                    </p>
+                </div>
+                
+                <div class="md:w-1/2 order-1 md:order-2 w-full animate-scale-in-fade-in" style="animation-delay: 1.2s;">
+                    <div class="image-grid">
+                        
+                        <div class="image-grid-item">
+                            <img src="boothcover.jpg" alt="Cultural Booths Cover">
+                        </div>
+                        
+                        <div class="image-grid-item">
+                            <img src="extempocover.jpg" alt="Extemporaneous Speech Cover">
+                        </div>
+                        
+                        <div class="image-grid-item">
+                            <img src="platecover.jpg" alt="Cultural Foods Cover">
+                        </div>
+                        
+                        <div class="image-grid-item">
+                            <img src="costumecover.jpg" alt="Cultural Costumes Cover">
+                        </div>
+                        
+                        <div class="image-grid-item">
+                            <img src="compasscover.jpg" alt="Teaching Cultures Cover">
+                        </div>
+                        
+                        <div class="image-grid-item bg-gray-700 flex items-center justify-center text-gray-400 text-sm font-semibold p-4">
+                            See All Projects
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const toggleButton = document.getElementById('toggle-button');
+        const mainContent = document.getElementById('main-content');
+        const linkTexts = document.querySelectorAll('.link-text');
+
+        
+        const toggleSidebar = () => {
+            const isExpanded = sidebar.classList.toggle('expanded');
+            
+            
+            
+            mainContent.style.marginLeft = isExpanded ? '16rem' : (window.innerWidth < 640 ? '1rem' : '4rem');
+            
+            
+            setTimeout(() => {
+                linkTexts.forEach(span => {
+                    if (isExpanded) {
+                        span.classList.remove('opacity-0');
+                        span.classList.add('opacity-100');
+                    } else {
+                        span.classList.remove('opacity-100');
+                        span.classList.add('opacity-0');
+                    }
+                });
+            }, isExpanded ? 100 : 0);
+        };
+
+        toggleButton.addEventListener('click', toggleSidebar);
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+             
+            mainContent.style.marginLeft = window.innerWidth < 640 ? '1rem' : '4rem';
+        });
+    </script>
+</body>
+</html>

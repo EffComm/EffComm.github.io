@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategy Guides | Project Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght
+@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        
+        :root {
+            --color-dark-bg: #121212;
+            --color-surface: #1E1E1E;
+            --color-accent: #FFC300;
+            --color-text: #E0E0E0;
+        }
+
+        
+        body {
+            background-color: var(--color-dark-bg);
+            color: var(--color-text);
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+            background-size: 80px 80px, 100% 100%;
+            cursor: default; 
+        }
+
+        
+        #sidebar {
+            background-color: var(--color-surface);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            transition: width 0.3s ease-in-out, box-shadow 0.3s ease;
+        }
+        #sidebar.expanded {
+            width: 16rem;
+            box-shadow: 6px 0 20px rgba(0, 0, 0, 0.6);
+        }
+        
+        
+        .nav-button {
+            transition: all 0.2s ease;
+            border-radius: 0.5rem; 
+            padding: 0.75rem 0.5rem;
+            color: var(--color-text);
+            font-weight: 600;
+            cursor: pointer; 
+        }
+        .nav-button:hover {
+            background-color: rgba(255, 195, 0, 0.15);
+            color: var(--color-accent);
+            border-left: 4px solid var(--color-accent);
+            padding-left: calc(0.75rem - 4px);
+            transform: none;
+        }
+        .nav-button-active {
+            background-color: rgba(255, 195, 0, 0.15) !important;
+            color: var(--color-accent) !important;
+            border-left: 4px solid var(--color-accent);
+            padding-left: calc(0.75rem - 4px);
+            transform: none !important;
+        }
+
+        
+        .icon {
+            fill: currentColor;
+            transition: transform 0.2s ease;
+        }
+
+        
+        *:focus {
+            outline: none; 
+        }
+        *:focus-visible {
+            outline: 3px solid var(--color-accent) !important;
+            outline-offset: 3px;
+            border-radius: 8px; 
+            box-shadow: 0 0 0 3px rgba(255, 195, 0, 0.5); 
+        }
+        
+        
+        .project-card {
+            background-color: var(--color-surface);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            min-height: 200px;
+        }
+
+        
+        .project-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), 0 0 8px rgba(255, 195, 0, 0.3);
+        }
+
+        
+        .project-icon {
+            color: var(--color-accent);
+            border: 2px solid var(--color-accent);
+            background-color: rgba(255, 195, 0, 0.1);
+        }
+        
+        
+        .media-placeholder {
+            background-color: #2c2c2c;
+            border: 2px dashed rgba(255, 195, 0, 0.5);
+            overflow: hidden; 
+            
+            
+        }
+        
+        .media-placeholder img {
+            width: 100%;
+            height: auto; 
+            object-fit: contain;
+            border-radius: 0.5rem; 
+            border: none; 
+        }
+        
+        
+        .project-icon img {
+            object-fit: cover;
+        }
+
+
+        
+        @keyframes slideInUpFadeIn { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+        .animate-slide-in-up-fade-in { animation: slideInUpFadeIn 0.6s ease-out forwards; opacity: 0; }
+        @keyframes scaleInFadeIn { 0% { opacity: 0; transform: scale(0.98); } 100% { opacity: 1; transform: scale(1); } }
+        .animate-scale-in-fade-in { animation: scaleInFadeIn 0.6s ease-out forwards; opacity: 0; }
+    </style>
+</head>
+<body class="h-screen w-screen font-inter">
+
+    <div id="sidebar" class="fixed top-0 left-0 h-full w-16 py-8 px-2 flex flex-col z-50">
+        
+        <button id="toggle-button" class="text-gray-400 hover:text-white transition-colors p-3 self-start rounded-lg mb-10 focus:outline-none focus:ring-2 focus:ring-opacity-50 focus:ring-gray-600">
+            <svg class="icon w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" x2="21" y1="6" y2="6"></line>
+                <line x1="3" x2="21" y1="12" y2="12"></line>
+                <line x1="3" x2="21" y1="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <nav id="nav-links" class="flex flex-col space-y-2">
+            
+            <a href="index.html" class="nav-button flex items-center text-base text-gray-400 hover:text-white">
+                <svg class="icon mr-4 min-w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span class="link-text whitespace-nowrap opacity-0 transition-opacity duration-150 delay-100">DASHBOARD</span>
+            </a>
+            
+            
+            <a href="projects.html" class="nav-button nav-button-active flex items-center text-base">
+                <svg class="icon mr-4 min-w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"></path>
+                </svg>
+                <span class="link-text whitespace-nowrap opacity-0 transition-opacity duration-150 delay-100">PROJECTS</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <main id="main-content" class="h-full ml-16 p-10 transition-[margin] duration-300 overflow-y-auto z-20 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <h1 class="text-4xl font-bold mb-10 text-white text-center animate-slide-in-up-fade-in" style="animation-delay: 0.1s;">
+                <span style="color: var(--color-accent);">PROJECT</span> PORTFOLIO
+            </h1>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <div class="project-card rounded-xl p-6 flex flex-col items-center text-center animate-scale-in-fade-in" 
+                    style="animation-delay: 0.2s;" tabindex="0" data-project-id="BOOTH" 
+                    data-details='{"project_title": "Boothiful World", "project_subtitle": "(Cultural Booths)", "intro": "To highlight the richness of global cultures through interactive booths that promote awareness, respect, and unity among participants.", "sections": [ { "title": "Cultural Booth Examples (Picture 1)", "description": "This section is reserved for showcasing a picture of a successful booth setup.", "media_placeholder": "Picture Placeholder: Upload a photo of a cultural booth" }, { "title": "Event Highlights (Picture 2)", "description": "This section is reserved for showcasing a picture from the main event or a key moment.", "media_placeholder": "Picture Placeholder: Upload a photo of the event highlights" } ] }'
+                    >
+                    
+                    <div class="project-icon rounded-full w-20 h-20 mb-4 flex items-center justify-center overflow-hidden">
+                        <img src="boothcover.jpg" alt="Boothiful World Cover" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Boothiful World</h3>
+                    <p class="text-xs font-medium" style="color: var(--color-accent);">(Cultural Booths)</p>
+                </div>
+
+                <div class="project-card rounded-xl p-6 flex flex-col items-center text-center animate-scale-in-fade-in" 
+                    style="animation-delay: 0.3s;" tabindex="0" data-project-id="TALK" 
+                    data-details='{"project_title": "Talk Without Borders", "project_subtitle": "(Extemporaneous Speech)", "intro": "To encourage open expression and cultural understanding through spontaneous speeches that celebrate diversity and shared values.", "sections": [ { "title": "Judging Criteria", "description": "The metrics used to evaluate participants, focusing on clarity, coherence, and cultural insight.", "media_placeholder": "Document: Rules and Rubric" }, { "title": "Topic Examples", "description": "A list of past and potential extemporaneous topics related to global culture and unity.", "media_placeholder": "List: Sample topics for practice" } ] }'
+                    >
+                    <div class="project-icon rounded-full w-20 h-20 mb-4 flex items-center justify-center overflow-hidden">
+                        <img src="extempocover.jpg" alt="Talk Without Borders Cover" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Talk Without Borders</h3>
+                    <p class="text-xs font-medium" style="color: var(--color-accent);">(Extemporaneous Speech)</p>
+                </div>
+
+                <div class="project-card rounded-xl p-6 flex flex-col items-center text-center animate-scale-in-fade-in" 
+                    style="animation-delay: 0.4s;" tabindex="0" data-project-id="FOOD" 
+                    data-details='{"project_title": "The World on a Plate", "project_subtitle": "(Cultural Foods)", "intro": "To explore and appreciate the world’s diversity through traditional cuisines that represent different nations and cultures.", "sections": [ { "title": "Safety and Preparation Checklist", "description": "Ensuring all food handling and preparation adhere to strict health and safety standards.", "media_placeholder": "Document: Food Safety Protocol" }, { "title": "Menu Planning & Sourcing", "description": "Guidelines for selecting authentic dishes and sourcing ingredients ethically.", "media_placeholder": "List: Approved Food Items" } ] }'
+                    >
+                    <div class="project-icon rounded-full w-20 h-20 mb-4 flex items-center justify-center overflow-hidden">
+                        <img src="platecover.jpg" alt="The World on a Plate Cover" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">The World on a Plate</h3>
+                    <p class="text-xs font-medium" style="color: var(--color-accent);">(Cultural Foods)</p>
+                </div>
+
+                <div class="project-card rounded-xl p-6 flex flex-col items-center text-center animate-scale-in-fade-in" 
+                    style="animation-delay: 0.5s;" tabindex="0" data-project-id="FASHION" 
+                    data-details='{"project_title": "Coutures Across Cultures", "project_subtitle": "(Costumes of Different Countries)", "intro": "To showcase the beauty and meaning behind traditional attire, fostering pride, respect, and admiration for cultural heritage.", "sections": [ { "title": "Presentation Requirements", "description": "Rules for the fashion show, including modeling guidelines and historical context presentation.", "media_placeholder": "Document: Show Checklist & Script" } ] }'
+                    >
+                    <div class="project-icon rounded-full w-20 h-20 mb-4 flex items-center justify-center overflow-hidden">
+                        <img src="costumecover.jpg" alt="Coutures Across Cultures Cover" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Coutures Across Cultures</h3>
+                    <p class="text-xs font-medium" style="color: var(--color-accent);">(Costumes of Different Countries)</p>
+                </div>
+
+                <div class="project-card rounded-xl p-6 flex flex-col items-center text-center animate-scale-in-fade-in" 
+                        style="animation-delay: 0.6s;" tabindex="0" data-project-id="TEACH" 
+                        data-details='{"project_title": "Cultural Compass", "project_subtitle": "(Teaching of Different Cultures)", "intro": "To guide participants toward global understanding by learning and sharing the traditions, values, and practices of various cultures.", "sections": [ { "title": "Curriculum Development", "description": "The planned structure and key themes for the teaching sessions.", "media_placeholder": "Document: Lesson Plan Outline" }, { "title": "Resource Allocation", "description": "Inventory of materials needed for each teaching session (e.g., maps, videos, handouts).", "media_placeholder": "List: Material Checklist" } ] }'
+                        >
+                       <div class="project-icon rounded-full w-20 h-20 mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="compasscover.jpg" alt="Cultural Compass Cover" class="w-full h-full object-cover">
+                       </div>
+                       <h3 class="text-xl font-bold text-white mb-1">Cultural Compass</h3>
+                       <p class="text-xs font-medium" style="color: var(--color-accent);">(Teaching of Different Cultures)</p>
+                    </div>
+                
+                </div>
+
+        </div>
+    </main>
+
+    <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="modal-box" class="modal-box p-6 sm:p-10 rounded-xl max-w-4xl w-11/12 h-[90%] overflow-y-auto scale-90 transition-transform duration-300 ease-out" style="background-color: var(--color-surface); box-shadow: 0 10px 40px rgba(255, 195, 0, 0.4);">
+            
+            <div class="flex flex-col">
+                <h2 id="modal-project-title" class="text-4xl font-extrabold text-white mb-1"></h2>
+                <p id="modal-project-subtitle" class="text-lg font-semibold mb-6" style="color: var(--color-accent);"></p>
+                
+                <div class="mb-8 border-l-4 pl-4" style="border-color: var(--color-accent);">
+                    <h3 class="text-xl font-bold text-white mb-2">Project Aim (Introduction)</h3>
+                    <p id="modal-project-intro" class="text-gray-300 leading-relaxed"></p>
+                </div>
+                
+                <div id="modal-sections-container" class="space-y-10">
+                    </div>
+
+                <div class="mt-10 pt-4 border-t border-gray-700 flex justify-center">
+                    <button id="close-modal" class="px-6 py-2 bg-gray-700 text-white rounded-lg font-semibold hover:bg-gray-600 transition-colors focus:outline-none">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        
+        const sidebar = document.getElementById('sidebar');
+        const toggleButton = document.getElementById('toggle-button');
+        const mainContent = document.getElementById('main-content');
+        const linkTexts = document.querySelectorAll('.link-text');
+
+        const toggleSidebar = () => {
+            const isExpanded = sidebar.classList.toggle('expanded');
+            
+            
+            mainContent.style.marginLeft = isExpanded ? '16rem' : (window.innerWidth < 640 ? '1rem' : '4rem');
+            
+            
+            setTimeout(() => {
+                linkTexts.forEach(span => {
+                    if (isExpanded) {
+                        span.classList.remove('opacity-0');
+                        span.classList.add('opacity-100');
+                    } else {
+                        span.classList.remove('opacity-100');
+                        span.classList.add('opacity-0');
+                    }
+                });
+            }, isExpanded ? 100 : 0);
+        };
+
+        toggleButton.addEventListener('click', toggleSidebar);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            mainContent.style.marginLeft = window.innerWidth < 640 ? '1rem' : '4rem';
+        });
+
+        
+        const projectCards = document.querySelectorAll('.project-card');
+        const modal = document.getElementById('project-modal');
+        const modalBox = document.getElementById('modal-box');
+        const closeModalButton = document.getElementById('close-modal');
+
+        const modalTitle = document.getElementById('modal-project-title');
+        const modalSubtitle = document.getElementById('modal-project-subtitle');
+        const modalIntro = document.getElementById('modal-project-intro');
+        const sectionsContainer = document.getElementById('modal-sections-container');
+
+
+        
+        const getProjectPrefix = (title) => {
+            const map = {
+                'Boothiful World': 'booth',
+                'Talk Without Borders': 'extempo',
+                'The World on a Plate': 'plate',
+                'Coutures Across Cultures': 'costume',
+                'Cultural Compass': 'compass',
+                
+            };
+            return map[title] || null;
+        };
+
+        
+        const renderSections = (sections) => {
+            sectionsContainer.innerHTML = '';
+            const projectTitle = modalTitle.textContent;
+            const prefix = getProjectPrefix(projectTitle);
+
+
+            sections.forEach((section, index) => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'p-4 rounded-lg';
+                
+                let mediaContent = '';
+                const imageNumber = index + 1;
+                
+                if (prefix) {
+                    const imageName = `${prefix}${imageNumber}.jpg`;
+                    mediaContent = `<img src="${imageName}" alt="${projectTitle} image ${imageNumber}" class="w-full h-full rounded-lg" />`;
+                } else {
+                    mediaContent = `<p class="text-gray-400 font-medium">${section.media_placeholder}</p>`;
+                }
+                
+                
+                sectionDiv.innerHTML = `
+                    <div class="media-placeholder w-full rounded-lg flex items-center justify-center">
+                        ${mediaContent}
+                    </div>
+                `;
+                sectionsContainer.appendChild(sectionDiv);
+            });
+        };
+
+
+        
+        const showModal = (card) => {
+            try {
+                const projectDetails = JSON.parse(card.dataset.details);
+
+                modalTitle.textContent = projectDetails.project_title;
+                modalSubtitle.textContent = projectDetails.project_subtitle;
+                modalIntro.textContent = projectDetails.intro;
+
+                renderSections(projectDetails.sections);
+
+                
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalBox.classList.remove('scale-90');
+
+            } catch (error) {
+                console.error('Failed to parse project details:', error);
+            }
+        };
+
+        
+        const hideModal = () => {
+            
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalBox.classList.add('scale-90');
+        };
+
+        
+        projectCards.forEach(card => {
+            card.addEventListener('click', () => showModal(card));
+            
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    showModal(card);
+                }
+            });
+        });
+
+        
+        closeModalButton.addEventListener('click', hideModal);
+        
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                hideModal();
+            }
+        });
+
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('opacity-0')) {
+                hideModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
